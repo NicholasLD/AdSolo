@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>只看广告 · 离线验证页</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;color:#142953;background:#f5f8ff;margin:0}
+main{max-width:950px;padding:30px 22px 85px;margin:auto}
+h1,h2,p{margin:0}header{margin-bottom:18px}h1{font-size:28px}p{font-size:14px}h2{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+article,.ad-slot,aside,iframe,#late{border:none;display:block;border-radius:16px;width:100%;min-height:152px;padding:18px}
+article{background:white}small{display:inline-block;font-weight:bold;font-size:12px;letter-spacing:1px;margin-bottom:16px}
+.ad-slot{min-height:0;background:#2855eb;color:#fff;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.ad-slot b{font:800 30px Arial;color:#71efcd}#native{background:#71efcd}aside{background:#ffdd82}
+iframe{padding:0}#late{background:#e2dbff}.ordinary{border:1px solid #d6deef}
+</style>
+<main>
+<header><h1>只看广告 · 离线验证页</h1><p>启用后，说明和白色新闻卡片应消失，留下 5 个彩色模拟广告位。紫色广告将在 2 秒后出现。此页不会请求真实广告。</p></header>
+<div class="ad-slot"><div><h2>01　横幅广告</h2><p>通过广告位的类名识别</p></div><b>AD</b></div>
+<div class="grid">
+<article class="ordinary"><small>城市资讯</small><h2>新图书馆本周开放</h2><p>普通新闻，开启后应隐藏。</p></article>
+<article id="native"><small>赞助内容</small><h2>02　原生信息流</h2><p>通过卡片中的赞助标签识别</p></article>
+<aside data-ad-slot="sample"><small>DISPLAY</small><h2>03　展示广告</h2><p>通过广告平台属性识别</p></aside>
+<iframe title="Advertisement" srcdoc="<!doctype html><body style='color:white;background:#142953;margin:18px;font:14px/1.65 system-ui'><small>IFRAME</small><div style='margin-top:16px;font-size:18px;font-weight:bold'>04　嵌入广告</div>通过内嵌框架标题识别"></iframe>
+<article class="ordinary"><small>科技资讯</small><h2>如何辨别网络广告？</h2><p>提及广告的普通文章应隐藏。</p></article>
+<div id="holder"></div>
+</div>
+</main>
+<script>
+setTimeout(() => {
+const slot=document.createElement('div');
+slot.id='late';
+slot.dataset.adUnit='sample';
+slot.innerHTML='<small>DYNAMIC</small><h2>05　延迟加载</h2><p>通过页面变化自动识别</p>';
+document.getElementById('holder').append(slot);
+},2000);
+</script>
+</html>

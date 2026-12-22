@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>只看广告 · Ad Solo</title>
+<link href="popup.css" rel="stylesheet">
+<header>
+  <img src="icons/48.png" width="27" height="27" alt="">
+  <h1>只看广告</h1><span>AD SOLO</span>
+</header>
+<main>
+  <section class="hero">
+    <div class="line">
+      <div class="identity"><h2 id="mode">正在连接</h2><div id="domain">读取当前网页…</div></div>
+      <input type="checkbox" role="switch" id="on" aria-label="本站只看广告" disabled>
+    </div>
+    <div class="preview">
+      <svg width="126" height="84" viewBox="0 0 126 84" aria-hidden="true">
+        <g class="paper">
+          <rect x="1" y="1" width="124" height="82" rx="7" fill="white"/>
+          <path stroke="#dce6fa" d="M1 16h124M80 16v67"/>
+          <g fill="#91a8d9"><circle cx="10" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="24" cy="9" r="2"/></g>
+          <path stroke="#b7c8eb" stroke-width="4" d="M10 26h43M10 58h59M10 66h44M10 74h52M87 74h29"/>
+        </g>
+        <g fill="#2855eb"><rect x="10" y="34" width="60" height="15" rx="2"/><rect x="87" y="24" width="30" height="42" rx="2"/></g>
+        <g fill="white" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle"><text x="40" y="45">AD</text><text x="102" y="49">AD</text></g>
+        <path class="focus" d="M4 31v-3h5m108-10h6v5M4 52v3h5m108 17h6v-5" fill="none" stroke="#71efcd" stroke-width="2.5"/>
+      </svg>
+      <div id="stats">
+        <p id="readout">等待连接</p>
+        <button id="next" disabled>下一处 ↓</button>
+      </div>
+    </div>
+  </section>
+  <div id="notice" role="status"></div>
+  <label class="row"><span>增强识别<small>补充常见尺寸、推广词和付费链接</small></span><input type="checkbox" role="switch" id="extra" disabled></label>
+  <label class="row"><span>标出广告边框</span><input type="checkbox" role="switch" id="outline" disabled></label>
+  <label class="row"><span>默认在所有网站开启<small>单独设置过的网站优先</small></span><input type="checkbox" role="switch" id="globalOn" disabled></label>
+  <details>
+    <summary>本站规则 <span id="ruleCount"></span></summary>
+    <p>每行一个 CSS 选择器，隐藏规则优先。</p>
+    <label>补充保留<textarea id="keep" placeholder=".sponsor-card" spellcheck="false"></textarea></label>
+    <label>始终隐藏<textarea id="hide" placeholder="#news-box" spellcheck="false"></textarea></label>
+    <div id="feedback" role="status"></div>
+    <div class="line"><button id="reset">恢复本站默认值</button><button id="save">保存规则</button></div>
+  </details>
+</main>
+<script src="popup.js"></script>
+</html>
